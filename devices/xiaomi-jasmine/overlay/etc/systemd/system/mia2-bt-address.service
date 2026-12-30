@@ -1,0 +1,11 @@
+[Unit]
+Description=Gives the Bluetooth controller an address
+Before=bluetooth.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/mia2-bt-address
+
+[Install]
+WantedBy=multi-user.target

@@ -31,8 +31,10 @@ output was checked file by file, but a phone was not yet started with it.
 | Wi-Fi | Works | WCN3990. 2.4 and 5 GHz networks are found; joined one, internet access |
 | Battery and charging | Works | The level and the state are shown |
 | USB networking | Works | `ssh alarm@172.16.42.1` |
-| Brightness | Untested | Needs `brightnessctl`; without it the shell darkens the picture |
-| Bluetooth | Untested | Its firmware was missing; `build.sh` now takes it from the phone. Also needs `bluez` and `bluez-utils` |
+| Brightness | Works | Install `brightnessctl`; without it the shell darkens the picture |
+| Bluetooth | Partial | Turns on and finds devices. Pairing and sound over it were not tried. Install `bluez` and `bluez-utils`, enable `bluetooth` |
+| Firefox | Partial | Starts and loads; hardly used yet |
+| The USB link | Partial | It stalls for seconds, at times for half a minute, under load (`nbd0: Possible stuck request`). Nothing was lost, but the phone freezes meanwhile |
 | Vibration, keys, sleep | Untested | |
 | Speaker, microphone, headphones | Broken | No sound card |
 | Calls, SMS, mobile data | Broken | The modem's processor runs, for the Wi-Fi only; ModemManager is off |
@@ -83,12 +85,26 @@ password (`passwd`) before you join a Wi-Fi network.
   which wants its storage (`rmtfs`), a file server (`tqftpserv`) and an answer from
   a diagnostics service (`diag-router`). Without the last one it crashes after 20 to
   40 seconds: `dog_hb.c:266:Task starvation: diag`.
+- **Bluetooth has no address.** The kernel leaves the controller "unconfigured" and
+  `bluetoothctl power on` hangs at `off-enabling`. `mia2-bt-address` gives it one made
+  from the serial number.
 - **The modem's storage is never the phone's.** `rmtfs` gets copies in files (`-o`)
   and keeps the modem's changes in memory (`-r`).
 - **The programs are Alpine's.** Arch Linux ARM has no `rmtfs`, `tqftpserv` or
   `diag-router`, so they run with their own musl from `/opt/musl`.
 - **The network the root filesystem is on.** The S9's USB gadget service,
   NetworkManager and systemd-networkd all leave `usb0` alone.
+
+## Installing programs
+
+```sh
+sudo pacman -Sy --needed brightnessctl bluez bluez-utils firefox libjxl
+sudo systemctl enable --now bluetooth
+```
+
+`pacman` needs `DisableSandbox` in `/etc/pacman.conf`: this kernel has no Landlock.
+The image was older than the mirror, so `libjxl` is there for Firefox's `ffmpeg`. A
+full update (`-Syu`) was not tried; it brings a new major version of OpenSSL.
 
 ## What is next
 

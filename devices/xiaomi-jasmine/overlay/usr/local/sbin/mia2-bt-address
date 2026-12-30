@@ -1,0 +1,15 @@
+#!/bin/sh
+# The chip has no address of its own, and the kernel leaves such a controller
+# "unconfigured". This gives it one made from the phone serial number, so it
+# stays the same (locally administered, as postmarketOS bootmac does it).
+serial=$(tr " " "\n" < /proc/cmdline | sed -n "s/^androidboot.serialno=//p")
+[ -n "$serial" ] || serial=$(cat /etc/machine-id)
+address=02:$(printf "%s" "$serial-bluetooth" | sha256sum | sed -E "s/^(..)(..)(..)(..)(..).*/\1:\2:\3:\4:\5/")
+i=0
+while [ $i -lt 40 ]; do
+	timeout 5 btmgmt --index 0 info </dev/null 2>/dev/null | grep -q "addr " && exit 0
+	timeout 5 btmgmt --index 0 public-addr "$address" </dev/null >/dev/null 2>&1
+	i=$((i + 1)); sleep 1
+done
+echo "the Bluetooth controller took no address" >&2
+exit 1

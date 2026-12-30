@@ -59,7 +59,7 @@ done
 # rmtfs's names for modemst1, modemst2, fsg and fsc
 cp "$(image modemst1)" "$R/var/lib/rmtfs/modem_fs1"; cp "$(image modemst2)" "$R/var/lib/rmtfs/modem_fs2"
 cp "$(image fsg)" "$R/var/lib/rmtfs/modem_fsg"; cp "$(image fsc)" "$R/var/lib/rmtfs/modem_fsc"
-for s in touch diag tqftpserv rmtfs; do ln -s ../mia2-$s.service "$R/etc/systemd/system/multi-user.target.wants/"; done
+for s in touch diag tqftpserv rmtfs bt-address; do ln -s ../mia2-$s.service "$R/etc/systemd/system/multi-user.target.wants/"; done
 
 simg2img "$CONFLO/rootfs.img" "$OUT/ztos.raw" 2>/dev/null || cp --sparse=always "$CONFLO/rootfs.img" "$OUT/ztos.raw"
 debugfs -R 'cat /etc/greetd/config.toml' "$OUT/ztos.raw" 2>/dev/null | sed -E 's/^user = .*/user = "alarm"/' > "$T/greetd"
