@@ -1,0 +1,10 @@
+[Unit]
+Description=Serves the Wi-Fi firmware to the modem processor
+Before=mia2-rmtfs.service
+
+[Service]
+ExecStart=/opt/musl/run tqftpserv
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

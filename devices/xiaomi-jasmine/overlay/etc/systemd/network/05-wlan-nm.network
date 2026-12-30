@@ -1,0 +1,6 @@
+[Match]
+Name=wl*
+
+# NetworkManager has the Wi-Fi: two would fight over it.
+[Link]
+Unmanaged=yes

@@ -1,0 +1,11 @@
+# url sha256: what build.sh takes from Alpine and postmarketOS
+https://mirror.postmarketos.org/postmarketos/v26.12/aarch64/linux-postmarketos-qcom-sdm660-7.2.15-r2.apk 36401e9a75872895f49144a2efc8bc0e15fce65b44ad6ed84250c14d00b723eb
+https://mirror.postmarketos.org/postmarketos/v26.12/aarch64/firmware-qcom-adreno-a530-20260110-r1.apk 6076ff620b2456ed20ebe59707485bba65147ce75f3666430443577e47a7380b
+https://mirror.postmarketos.org/postmarketos/v26.12/aarch64/firmware-xiaomi-jasmine_sprout-2-r0.apk 453ed09b9b994bb72435849d3a782cfe7c0bd05f4baeb7dcffd35704a3f2b404
+https://mirror.postmarketos.org/postmarketos/v26.12/aarch64/qcom-diag-0_git20250324-r1.apk 4cb45ad14b6224b3efe5d37c8818ad6e6cc0e3185bb7165191c5fb516175dd42
+http://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/rmtfs-1.3-r0.apk 3c5a6f1b9e4345e49d7e526d6df00d1a2402143d725e1c8e2fcb4eeb3fb629aa
+http://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/tqftpserv-1.1.1-r0.apk b759b689903fe66a6244e2b8b85e83f2ca5d8ea5080c2b0096bea77050c5599a
+http://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/qrtr-libs-1.2-r1.apk 98ecc8ca902959433becbd905ed9706c10a9d2a4b46c5fd325b04a639bf0bac8
+http://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/libudev-zero-1.0.4-r0.apk 16c6a93fdda244ea1197456a0a27be3113f79254f24d1d50c4de1037aa39bc91
+http://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/musl-1.2.6-r5.apk 04912da3d3c9e625407deda74692705f3d714eb9ff9bf0d3a051fe3dede515ac
+http://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/zstd-libs-1.6.0-r1.apk 923a9b5fffbc8272ce65b67fa7f768a9e3ea55c395b36030dc11635f29645eae

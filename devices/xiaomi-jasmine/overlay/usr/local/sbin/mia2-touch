@@ -1,0 +1,8 @@
+#!/bin/sh
+# The panel is registered once the display has its connector.
+i=0
+while [ $i -lt 150 ] && ! ls -d /sys/class/drm/card*-DSI-1 >/dev/null 2>&1; do
+	i=$((i + 1))
+	sleep 0.2
+done
+exec modprobe novatek_nvt_ts

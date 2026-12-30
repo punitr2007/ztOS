@@ -1,0 +1,12 @@
+[Unit]
+Description=Loads the touchscreen driver once the display panel is there
+After=systemd-udevd.service systemd-udev-trigger.service
+Before=greetd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/mia2-touch
+
+[Install]
+WantedBy=multi-user.target

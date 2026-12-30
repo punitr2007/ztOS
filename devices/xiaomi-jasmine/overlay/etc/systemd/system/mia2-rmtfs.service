@@ -1,0 +1,14 @@
+[Unit]
+Description=Modem storage from copies in files, read-only; starts the modem processor, which runs the Wi-Fi
+After=mia2-tqftpserv.service mia2-diag.service
+
+[Service]
+ExecStartPre=-/usr/bin/modprobe -a qcom_pd_mapper qrtr_smd rmtfs_mem qcom_q6v5_mss ath10k_snoc
+# -o: files, never the phone's own partitions (IMEI, calibration).
+# -r: what the modem writes stays in memory. -s: start the processor.
+ExecStart=/opt/musl/run rmtfs -r -s -o /var/lib/rmtfs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

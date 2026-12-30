@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs one of Alpine's or postmarketOS's programs, which need musl.
+exec /opt/musl/lib/ld-musl-aarch64.so.1 --library-path /opt/musl/lib:/opt/musl/usr/lib /opt/musl/usr/bin/"$@"

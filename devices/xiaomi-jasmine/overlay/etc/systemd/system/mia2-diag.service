@@ -1,0 +1,11 @@
+[Unit]
+Description=Answers the modem processor's diagnostics task, which crashes the modem without it
+Before=mia2-rmtfs.service
+
+[Service]
+ExecStart=/opt/musl/run diag-router
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+# The root filesystem is on the other end of this link (usb-boot).
+[Match]
+Name=usb0
+
+[Link]
+Unmanaged=yes
